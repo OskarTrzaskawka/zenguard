@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="pl" data-lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZenGuard – antywirus, VPN i Tor w jednym</title>
+<meta name="description" content="ZenGuard: darmowy antywirus z ochroną w czasie rzeczywistym, VPN WireGuard i siecią Tor w jednym lekkim programie dla Windows i Androida.">
+<meta property="og:title" content="ZenGuard – antywirus, VPN i Tor w jednym">
+<meta property="og:description" content="Darmowa ochrona dla Windows i Androida. Instalator 0,7 MB, 9,6 mln sygnatur, VPN, Tor.">
+<meta property="og:image" content="img/pl-0.png">
+<meta name="theme-color" content="#15181C">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{
+  --ink:#15181C;--ink2:#1F2328;--line-d:#2A3038;--sub-d:#9AA1AB;
+  --bg:#FFFFFF;--soft:#F4F5F3;--line:#E4E6E2;--text:#15181C;--sub:#5F6670;
+  --jade:#0B8A5F;--jade-2:#0A7A54;--mint:#3CCF91;--jade-soft:#E6F4EE;--jade-ink:#0D4F38;
+  --accent:#1F6FEB;--warn:#E8590C;--danger:#D92D20;
+  --font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+html[data-lang=pl] [data-l=en],html[data-lang=en] [data-l=pl]{display:none!important}
+
+/* ---------- pasek górny ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(21,24,28,.92);backdrop-filter:saturate(160%) blur(10px);-webkit-backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line-d)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px}
+.nav{display:flex;gap:24px;margin-left:auto}
+.nav a{color:var(--sub-d);text-decoration:none;font-size:15px;font-weight:500}
+.nav a:hover{color:#fff}
+.lang{display:flex;border:1px solid var(--line-d);border-radius:6px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--sub-d);font:600 13px var(--font);padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.top .dl-mini{background:var(--jade);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:6px}
+.top .dl-mini:hover{background:var(--jade-2)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:84px 0 0}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 30%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 85%)}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--sub-d);border:1px solid var(--line-d);border-radius:999px;padding:6px 14px 6px 10px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(60,207,145,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(60,207,145,0)}100%{box-shadow:0 0 0 0 rgba(60,207,145,0)}}
+.hero h1{font-size:clamp(40px,6.4vw,78px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 20px;font-weight:700;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero .lead{font-size:clamp(17px,2vw,20px);color:#C9CED4;max-width:58ch;margin:0 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.btn{display:inline-flex;align-items:center;gap:14px;text-decoration:none;border-radius:8px;padding:14px 22px 14px 18px;font-weight:600;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{flex:none}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.8;margin-top:1px}
+.btn b{display:block;font-size:17px;line-height:1.2}
+.btn-primary{background:var(--jade);color:#fff}
+.btn-primary:hover{background:var(--jade-2)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:#EEF0ED}
+.hero .meta{margin:18px 0 0;font-size:14px;color:var(--sub-d)}
+.hero .meta span+span::before{content:"·";margin:0 10px;color:#4A515A}
+.shot-hero{margin:64px auto 0;max-width:1060px;position:relative}
+.window{border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 -1px 0 rgba(255,255,255,.08),0 40px 90px rgba(0,0,0,.55);background:#fff}
+.window img{width:100%;height:auto}
+.badge-float{position:absolute;right:-14px;top:42%;background:#fff;color:var(--ink);border-radius:10px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;font-size:14px}
+.badge-float .ok{width:34px;height:34px;border-radius:50%;background:var(--jade-soft);display:grid;place-items:center;color:var(--jade)}
+.badge-float b{display:block;font-size:15px}
+.badge-left{left:-18px;right:auto;top:68%}
+
+/* ---------- liczby ---------- */
+.stats{border-bottom:1px solid var(--line)}
+.stats .grid4{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.1}
+.stat span{color:var(--sub);font-size:15px}
+.stat b{font-variant-numeric:tabular-nums}
+.live-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-top:14px;padding-bottom:16px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.live-line b{color:var(--text);font-variant-numeric:tabular-nums}
+.live-line .sep{width:4px;height:4px;border-radius:50%;background:#C4C8C2}
+.live-line .pulse{width:7px;height:7px}
+
+/* ---------- sekcje ---------- */
+section{padding:96px 0}
+.kicker{color:var(--jade);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;max-width:22ch}
+.intro{color:var(--sub);font-size:18px;max-width:62ch;margin:0 0 44px}
+
+/* galeria */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:26px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;font:600 15px var(--font);color:var(--sub);padding:12px 16px;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--jade)}
+.gallery{display:grid;grid-template-columns:1.65fr 1fr;gap:44px;align-items:start}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(21,24,28,.12);background:#fff}
+.frame img{width:100%;height:auto;aspect-ratio:1620/1080;object-fit:cover;object-position:top left}
+.gallery h3{font-size:26px;letter-spacing:-.015em;margin:4px 0 10px;line-height:1.2}
+.gallery p{color:var(--sub);margin:0 0 18px}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding:11px 0 11px 28px;border-top:1px solid var(--line)}
+.ticks li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:7px;border-left:2px solid var(--jade);border-bottom:2px solid var(--jade);transform:rotate(-45deg)}
+
+/* lista funkcji */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.feat{padding:28px 28px 30px 0;border-bottom:1px solid var(--line)}
+.feat:nth-child(3n+2),.feat:nth-child(3n+3){padding-left:28px;border-left:1px solid var(--line)}
+.feat .ic{width:40px;height:40px;border-radius:8px;background:var(--jade-soft);color:var(--jade);display:grid;place-items:center;margin-bottom:16px}
+.feat h4{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--sub);font-size:15px}
+
+/* telefon */
+.android{background:var(--soft)}
+.android-grid{display:grid;grid-template-columns:1fr 360px;gap:70px;align-items:center}
+.phone{width:320px;margin:0 auto;border-radius:44px;background:#0E1013;padding:12px;box-shadow:0 40px 80px rgba(21,24,28,.28);position:relative}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:12px;background:#0E1013;z-index:2}
+.screen{border-radius:34px;overflow:hidden;background:#fff;height:640px;display:flex;flex-direction:column;font-size:13px}
+.ph-band{background:var(--jade);color:#fff;padding:54px 18px 18px}
+.ph-band small{opacity:.8;font-size:12px}
+.ph-band h5{font-size:24px;margin:2px 0 4px;letter-spacing:-.02em;line-height:1.15}
+.ph-band p{margin:0 0 14px;opacity:.9;font-size:12.5px;line-height:1.4}
+.ph-btn{background:#fff;color:var(--ink);border-radius:8px;padding:10px 13px}
+.ph-btn b{display:block;font-size:14px}
+.ph-btn span{color:var(--sub);font-size:11.5px}
+.ph-rows{padding:4px 18px;flex:1}
+.ph-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.ph-row span{color:var(--sub);font-size:11.5px;display:block}
+.ph-row i{width:8px;height:8px;border-radius:50%;background:var(--jade);display:inline-block}
+.ph-row .sw{width:32px;height:18px;border-radius:9px;background:#9ED8C1;position:relative}
+.ph-row .sw::after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--jade)}
+.ph-nav{display:flex;border-top:1px solid var(--line);font-size:10.5px;font-weight:600;color:var(--sub)}
+.ph-nav div{flex:1;text-align:center;padding:9px 0 14px;position:relative}
+.ph-nav .on{color:var(--ink)}
+.ph-nav .on::before{content:"";position:absolute;top:0;left:50%;width:22px;margin-left:-11px;height:3px;background:var(--jade)}
+.alist{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:8px}
+.aitem{padding:18px 0;border-top:1px solid #DADDD8}
+.aitem h4{margin:0 0 4px;font-size:17px}
+.aitem p{margin:0;color:var(--sub);font-size:15px}
+
+/* link check demo */
+.demo{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.demo label{font-weight:600;font-size:15px}
+.demo-row{display:flex;gap:10px;margin-top:10px}
+.demo input{flex:1;min-width:0;font:15px var(--font);padding:12px 14px;border:1px solid #C9CDC7;border-radius:6px}
+.demo button{font:600 15px var(--font);background:var(--jade);color:#fff;border:0;border-radius:6px;padding:0 18px;cursor:pointer}
+.verdict{margin-top:14px;border-left:3px solid var(--jade);background:var(--jade-soft);color:var(--jade-ink);padding:12px 16px;font-size:15px;display:none}
+.verdict.bad{border-color:var(--danger);background:#FDECEA;color:#8A1C13}
+.verdict.warn{border-color:var(--warn);background:#FDF0E8;color:#8A3A08}
+.demo small{display:block;margin-top:10px;color:var(--sub)}
+
+/* pobieranie */
+.download{background:var(--ink);color:#fff}
+.download h2{color:#fff}
+.download .intro{color:#C9CED4}
+.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dl-card{border:1px solid var(--line-d);border-radius:12px;padding:30px;background:var(--ink2);display:flex;flex-direction:column}
+.dl-card h3{margin:0 0 4px;font-size:24px;display:flex;align-items:center;gap:12px}
+.dl-card .req{color:var(--sub-d);margin:0 0 22px;font-size:15px}
+.dl-card ol{margin:0 0 24px;padding-left:20px;color:#C9CED4;font-size:15px}
+.dl-card ol li{margin:6px 0}
+.dl-card .btn{align-self:flex-start;margin-top:auto}
+.hash{margin-top:18px;font:12px/1.5 var(--mono);color:var(--sub-d);word-break:break-all}
+.hash b{font-family:var(--font);font-size:12px;color:#C9CED4;display:block;margin-bottom:2px}
+
+/* prywatność, FAQ */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.privacy-list{list-style:none;padding:0;margin:0}
+.privacy-list li{padding:16px 0;border-top:1px solid var(--line)}
+.privacy-list b{display:block;margin-bottom:2px}
+.privacy-list span{color:var(--sub);font-size:15px}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--jade);font-size:22px;line-height:1;font-weight:500}
+details[open] summary::after{content:"–"}
+details p{color:var(--sub);margin:10px 0 0}
+
+/* stopka */
+footer{background:var(--ink);color:var(--sub-d);padding:44px 0;border-top:1px solid var(--line-d);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer a{color:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.pulse{animation:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){
+  .nav{display:none}
+  .gallery,.android-grid,.two,.dl-grid{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr 1fr}
+  .feat:nth-child(n){padding:24px 20px 24px 0;border-left:0}
+  .feat:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}
+  .stats .grid4{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .badge-float{display:none}
+  .android-grid .phone{order:-1}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .top .dl-mini{display:none}
+  .top .wrap{gap:12px}
+  .lang{margin-left:auto}
+  section{padding:68px 0}
+  .hero{padding-top:56px}
+  .features,.alist{grid-template-columns:1fr}
+  .feat:nth-child(n){padding:22px 0;border-left:0}
+  .stat{padding:24px 14px}
+  .stat:nth-child(odd){padding-left:0}
+  .btn{width:100%}
+  .phone{width:290px}
+  .screen{height:590px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.png" alt="">ZenGuard</a>
+    <nav class="nav">
+      <a href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
+      <a href="#android"><span data-l="pl">Telefon</span><span data-l="en">Android</span></a>
+      <a href="#download"><span data-l="pl">Pobierz</span><span data-l="en">Download</span></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Język / Language">
+      <button type="button" data-set="pl">PL</button><button type="button" data-set="en">EN</button>
+    </div>
+    <a class="dl-mini" href="#download"><span data-l="pl">Pobierz za darmo</span><span data-l="en">Free download</span></a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="pulse"></span>
+      <span data-l="pl">Wersja 1.0.0 · Windows i Android · za darmo</span>
+      <span data-l="en">Version 1.0.0 · Windows and Android · free</span>
+    </span>
+    <h1>
+      <span data-l="pl">Antywirus, VPN i&nbsp;Tor. <em>W&nbsp;jednym.</em></span>
+      <span data-l="en">Antivirus, VPN and&nbsp;Tor. <em>In&nbsp;one.</em></span>
+    </h1>
+    <p class="lead">
+      <span data-l="pl">ZenGuard pilnuje całego komputera w czasie rzeczywistym, szyfruje połączenie przez VPN, ukrywa Cię w sieci Tor i dba o dysk. Instalator waży mniej niż jedno zdjęcie z telefonu.</span>
+      <span data-l="en">ZenGuard watches your whole PC in real time, encrypts your connection with a VPN, hides you on the Tor network and looks after your disk. The installer is smaller than a single phone photo.</span>
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="download/ZenGuard-Setup.exe" download data-dl="windows">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.2 4.5v7H3zM11.2 4.35 21 3v8.5h-9.8zM3 12.5h7.2v7L3 18.5zM11.2 12.5H21V21l-9.8-1.35z"/></svg>
+        <span><b data-l="pl">Pobierz na Windows</b><b data-l="en">Download for Windows</b><small>0,7 MB · Windows 10 / 11</small></span>
+      </a>
+      <a class="btn btn-light" href="download/ZenGuard-1.0.0.apk" download data-dl="android">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#0B8A5F" aria-hidden="true"><path d="M6 9h12v8.5a1.5 1.5 0 0 1-1.5 1.5H15v2.5a1.25 1.25 0 0 1-2.5 0V19h-1v2.5a1.25 1.25 0 0 1-2.5 0V19H7.5A1.5 1.5 0 0 1 6 17.5zM3.75 9A1.25 1.25 0 0 1 5 10.25v5.5a1.25 1.25 0 0 1-2.5 0v-5.5A1.25 1.25 0 0 1 3.75 9m16.5 0a1.25 1.25 0 0 1 1.25 1.25v5.5a1.25 1.25 0 0 1-2.5 0v-5.5A1.25 1.25 0 0 1 20.25 9M15.5 3.1l1.2-1.7a.3.3 0 0 0-.5-.3L15 2.8A6.5 6.5 0 0 0 12 2a6.5 6.5 0 0 0-3 .8L7.8 1.1a.3.3 0 0 0-.5.3l1.2 1.7A5.9 5.9 0 0 0 6 8h12a5.9 5.9 0 0 0-2.5-4.9M9.5 6a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5m5 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5"/></svg>
+        <span><b data-l="pl">Pobierz na Androida</b><b data-l="en">Download for Android</b><small>3,4 MB · Android 8+</small></span>
+      </a>
+    </div>
+    <p class="meta">
+      <span data-l="pl">Bez reklam</span><span data-l="en">No ads</span>
+      <span data-l="pl">Bez kont i logowania</span><span data-l="en">No account needed</span>
+      <span data-l="pl">Polski i angielski</span><span data-l="en">Polish and English</span>
+    </p>
+
+    <div class="shot-hero">
+      <div class="window"><img data-shot="0" src="img/pl-0.png" width="1620" height="1080" alt="ZenGuard – pulpit"></div>
+      <div class="badge-float">
+        <span class="ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <span><b><span data-stat="signatures" data-v="9608398">9 608 398</span> <span data-l="pl">sygnatur</span><span data-l="en">signatures</span></b>
+          <span data-l="pl">baza aktualizowana co godzinę</span><span data-l="en">database updated hourly</span></span>
+      </div>
+      <div class="badge-float badge-left">
+        <span class="ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
+        <span><b data-l="pl">Nowy plik? Sprawdzony.</b><b data-l="en">New file? Checked.</b>
+          <span data-l="pl">zanim zdążysz go otworzyć</span><span data-l="en">before you can open it</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LICZBY ================= -->
+<div class="stats" id="stats">
+  <div class="wrap grid4">
+    <div class="stat"><b data-stat="devices">—</b><span data-l="pl">aktywnych urządzeń (30 dni)</span><span data-l="en">active devices (30 days)</span></div>
+    <div class="stat"><b data-stat="downloads">—</b><span data-l="pl">pobrań ze strony</span><span data-l="en">downloads from this site</span></div>
+    <div class="stat"><b data-stat="threats">—</b><span data-l="pl">wykrytych zagrożeń</span><span data-l="en">threats detected</span></div>
+    <div class="stat"><b data-stat="signatures" data-v="9608398">9 608 398</b><span data-l="pl">sygnatur w bazie na komputer</span><span data-l="en">signatures in the PC database</span></div>
+  </div>
+  <div class="wrap live-line">
+    <span class="pulse"></span>
+    <span data-l="pl">Na żywo z serwera ZenGuard</span><span data-l="en">Live from the ZenGuard server</span>
+    <span class="sep"></span>
+    <span data-l="pl">Złośliwe strony:</span><span data-l="en">Malicious websites:</span> <b data-stat="websites" data-v="376348">376 348</b>
+    <span class="sep"></span>
+    <span data-l="pl">Zagrożenia na Androida:</span><span data-l="en">Android threats:</span> <b data-stat="android">—</b>
+    <span class="sep"></span>
+    <span data-l="pl">Ostatnia aktualizacja bazy:</span><span data-l="en">Last database update:</span> <b data-stat="updated">—</b>
+  </div>
+</div>
+
+<!-- ================= GALERIA ================= -->
+<section id="features">
+  <div class="wrap">
+    <p class="kicker">Windows</p>
+    <h2><span data-l="pl">Wszystko, czego potrzebuje komputer. Nic ponad to.</span><span data-l="en">Everything your PC needs. Nothing more.</span></h2>
+    <p class="intro"><span data-l="pl">Jeden program zamiast pięciu: antywirus, VPN, Tor, optymalizacja dysku i sprzątanie. Spokojny wygląd, zero wyskakujących reklam i „ofert premium”.</span><span data-l="en">One program instead of five: antivirus, VPN, Tor, disk optimisation and cleanup. A calm interface, no pop-up ads and no “premium offers”.</span></p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="0" aria-selected="true"><span data-l="pl">Pulpit</span><span data-l="en">Dashboard</span></button>
+      <button role="tab" data-tab="1" aria-selected="false"><span data-l="pl">Skaner</span><span data-l="en">Scanner</span></button>
+      <button role="tab" data-tab="2" aria-selected="false">VPN</button>
+      <button role="tab" data-tab="3" aria-selected="false"><span data-l="pl">Narzędzia</span><span data-l="en">Tools</span></button>
+      <button role="tab" data-tab="4" aria-selected="false"><span data-l="pl">Dysk</span><span data-l="en">Disk</span></button>
+    </div>
+    <div class="gallery">
+      <div class="frame"><img id="gal-img" data-shot="0" src="img/pl-0.png" width="1620" height="1080" alt="" loading="lazy"></div>
+      <div>
+        <div class="pane" data-pane="0">
+          <h3><span data-l="pl">Jeden rzut oka i wiesz, czy jesteś bezpieczny</span><span data-l="en">One glance tells you if you are safe</span></h3>
+          <p><span data-l="pl">Kolorowy pasek stanu, ochrona na żywo jednym przełącznikiem, baza, VPN i Tor w jednym miejscu.</span><span data-l="en">A coloured status band, live protection on one switch, database, VPN and Tor in one place.</span></p>
+          <ul class="ticks">
+            <li><span data-l="pl">Ochrona całego komputera: każdy dysk i każdy pendrive</span><span data-l="en">Protection for the whole PC: every drive and USB stick</span></li>
+            <li><span data-l="pl">Kontrola uruchamianych programów – złośliwy proces zatrzymany od razu</span><span data-l="en">Launch control – a malicious process is stopped at once</span></li>
+            <li><span data-l="pl">Działa jako usługa Windows, także zanim się zalogujesz</span><span data-l="en">Runs as a Windows service, even before you sign in</span></li>
+          </ul>
+        </div>
+        <div class="pane" data-pane="1" hidden>
+          <h3><span data-l="pl">Szybki, pełny albo dowolny folder</span><span data-l="en">Quick, full or any folder</span></h3>
+          <p><span data-l="pl">Szybki skan sprawdza miejsca, gdzie najczęściej ukrywa się malware – zwykle w mniej niż minutę.</span><span data-l="en">The quick scan checks where malware usually hides – typically in under a minute.</span></p>
+          <ul class="ticks">
+            <li><span data-l="pl">Ponad 9,6 mln sygnatur i reguły wykrywające podwójne rozszerzenia</span><span data-l="en">Over 9.6 million signatures plus rules for double extensions</span></li>
+            <li><span data-l="pl">Kwarantanna z możliwością przywrócenia pliku</span><span data-l="en">Quarantine with one-click restore</span></li>
+            <li><span data-l="pl">Codzienny skan w tle i skan każdego podłączonego pendrive’a</span><span data-l="en">Daily background scan and a scan of every USB stick</span></li>
+          </ul>
+        </div>
+        <div class="pane" data-pane="2" hidden>
+          <h3><span data-l="pl">VPN z mapą, która sama się zapełnia</span><span data-l="en">A VPN with a map that fills itself</span></h3>
+          <p><span data-l="pl">Dodaj plik .conf (np. darmowy z Proton VPN), a ZenGuard sam rozpozna kraj i miasto serwera.</span><span data-l="en">Add a .conf file (e.g. a free one from Proton VPN) and ZenGuard detects the server's country and city.</span></p>
+          <ul class="ticks">
+            <li><span data-l="pl">WireGuard – nowoczesny i szybki protokół</span><span data-l="en">WireGuard – a modern, fast protocol</span></li>
+            <li><span data-l="pl">Prędkość, przesłane dane i wykres ruchu na żywo</span><span data-l="en">Speed, data sent and a live traffic chart</span></li>
+            <li><span data-l="pl">Wyłącznik awaryjny i zamazany adres IP przy udostępnianiu ekranu</span><span data-l="en">Kill switch and a blurred IP for screen sharing</span></li>
+          </ul>
+        </div>
+        <div class="pane" data-pane="3" hidden>
+          <h3><span data-l="pl">Sprzątanie i autostart</span><span data-l="en">Cleanup and startup</span></h3>
+          <p><span data-l="pl">Usuwa pliki tymczasowe, pamięć przeglądarek i raporty błędów. Hasła i historia zostają.</span><span data-l="en">Removes temp files, browser caches and crash reports. Passwords and history stay.</span></p>
+          <ul class="ticks">
+            <li><span data-l="pl">Analiza przed czyszczeniem – widzisz, ile miejsca odzyskasz</span><span data-l="en">Analysis first – you see how much space you will get back</span></li>
+            <li><span data-l="pl">Wyłączanie zbędnych programów przy starcie Windows</span><span data-l="en">Turn off unneeded apps at Windows startup</span></li>
+            <li><span data-l="pl">Pliki używane przez inne programy są pomijane</span><span data-l="en">Files in use by other programs are skipped</span></li>
+          </ul>
+        </div>
+        <div class="pane" data-pane="4" hidden>
+          <h3><span data-l="pl">Własny defragmentator, który zna Twój dysk</span><span data-l="en">Its own defragmenter that knows your drive</span></h3>
+          <p><span data-l="pl">Dyski HDD defragmentuje z kolorową mapą bloków, a dyskom SSD wysyła TRIM – defragmentacja SSD tylko by je zużywała.</span><span data-l="en">HDDs get defragmented with a colour block map, SSDs get TRIM – defragmenting an SSD would only wear it out.</span></p>
+          <ul class="ticks">
+            <li><span data-l="pl">Automatyczne rozpoznanie HDD / SSD</span><span data-l="en">Automatic HDD / SSD detection</span></li>
+            <li><span data-l="pl">Mapa zajętych, pofragmentowanych i przenoszonych bloków</span><span data-l="en">Map of used, fragmented and moving blocks</span></li>
+            <li><span data-l="pl">Analiza mówi wprost, czy defragmentacja ma sens</span><span data-l="en">The analysis tells you plainly whether defragmenting is worth it</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FUNKCJE ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="features">
+      <div class="feat reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h4><span data-l="pl">Ochrona w czasie rzeczywistym</span><span data-l="en">Real-time protection</span></h4>
+        <p><span data-l="pl">Każdy nowy lub zmieniony plik na każdym dysku jest sprawdzany od razu.</span><span data-l="en">Every new or changed file on every drive is checked immediately.</span></p></div>
+      <div class="feat reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h4><span data-l="pl">Tarcza przed ransomware</span><span data-l="en">Ransomware shield</span></h4>
+        <p><span data-l="pl">Ukryte pliki-pułapki wykrywają szyfrowanie dysku i od razu pokazują winny proces.</span><span data-l="en">Hidden bait files detect disk encryption and show the guilty process at once.</span></p></div>
+      <div class="feat reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+        <h4>VPN WireGuard</h4>
+        <p><span data-l="pl">Mapa serwerów, darmowe profile Proton VPN, wyłącznik awaryjny i statystyki.</span><span data-l="en">Server map, free Proton VPN profiles, kill switch and statistics.</span></p></div>
+      <div class="feat reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h4><span data-l="pl">Sieć Tor jednym kliknięciem</span><span data-l="en">Tor in one click</span></h4>
+        <p><span data-l="pl">Pobierana przez instalator, z wyborem kraju wyjścia i nową tożsamością.</span><span data-l="en">Installed by the setup, with exit-country choice and a new identity.</span></p></div>
+      <div class="feat reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+        <h4><span data-l="pl">Lekki jak piórko</span><span data-l="en">Feather-light</span></h4>
+        <p><span data-l="pl">Instalator 0,7 MB. Baza dociąga się w tle, potem tylko małe paczki zmian.</span><span data-l="en">A 0.7 MB installer. The database arrives in the background, then only small updates.</span></p></div>
+      <div class="feat reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+        <h4><span data-l="pl">Działa obok Defendera</span><span data-l="en">Works alongside Defender</span></h4>
+        <p><span data-l="pl">Nie gryzie się z ochroną Windows – dokłada drugą, niezależną warstwę.</span><span data-l="en">Does not clash with Windows protection – it adds a second, independent layer.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANDROID ================= -->
+<section id="android" class="android">
+  <div class="wrap android-grid">
+    <div>
+      <p class="kicker">Android</p>
+      <h2><span data-l="pl">Telefon chroniony tam, gdzie atakują oszuści</span><span data-l="en">Phone protection where scammers actually strike</span></h2>
+      <p class="intro" style="margin-bottom:24px"><span data-l="pl">Na telefonie największe zagrożenie to fałszywe linki w SMS-ach i aplikacje spoza sklepu. ZenGuard na Androida skupia się właśnie na tym.</span><span data-l="en">On phones the biggest threats are fake links in text messages and apps from outside the store. ZenGuard for Android focuses on exactly that.</span></p>
+      <div class="alist">
+        <div class="aitem"><h4><span data-l="pl">Sprawdź link z SMS-a</span><span data-l="en">Check a link from an SMS</span></h4><p><span data-l="pl">Fałszywe dopłaty do paczek, banki, BLIK i mObywatel. Udostępnij link do ZenGuard i gotowe.</span><span data-l="en">Fake parcel fees, banks and payment pages. Share the link to ZenGuard and you're done.</span></p></div>
+        <div class="aitem"><h4><span data-l="pl">Skaner aplikacji</span><span data-l="en">App scanner</span></h4><p><span data-l="pl">Każda nowa i zaktualizowana aplikacja jest sprawdzana automatycznie.</span><span data-l="en">Every new and updated app is checked automatically.</span></p></div>
+        <div class="aitem"><h4><span data-l="pl">Plik APK przed instalacją</span><span data-l="en">APK check before install</span></h4><p><span data-l="pl">Werdykt i lista groźnych uprawnień, zanim cokolwiek zainstalujesz.</span><span data-l="en">A verdict and a list of dangerous permissions before you install anything.</span></p></div>
+        <div class="aitem"><h4><span data-l="pl">Prywatność aplikacji</span><span data-l="en">App privacy</span></h4><p><span data-l="pl">Kto czyta Twoje SMS-y, ekran i powiadomienia – tak działają trojany bankowe.</span><span data-l="en">Who reads your SMS, screen and notifications – how banking trojans work.</span></p></div>
+        <div class="aitem"><h4><span data-l="pl">Stan telefonu</span><span data-l="en">Phone security check</span></h4><p><span data-l="pl">Blokada ekranu, poprawki, debugowanie USB, root – z przyciskiem „Napraw”.</span><span data-l="en">Screen lock, patches, USB debugging, root – each with a “Fix” button.</span></p></div>
+        <div class="aitem"><h4><span data-l="pl">Czy hasło wyciekło?</span><span data-l="en">Has a password leaked?</span></h4><p><span data-l="pl">Hasło nie opuszcza telefonu – wysyłane jest tylko 5 znaków jego skrótu.</span><span data-l="en">The password never leaves the phone – only 5 characters of its hash are sent.</span></p></div>
+        <div class="aitem"><h4><span data-l="pl">VPN i kafelek</span><span data-l="en">VPN and quick tile</span></h4><p><span data-l="pl">Ta sama mapa i statystyki co na PC, włączanie z szybkich ustawień.</span><span data-l="en">The same map and stats as on PC, toggled from quick settings.</span></p></div>
+        <div class="aitem"><h4><span data-l="pl">Otwarte Wi-Fi</span><span data-l="en">Open Wi-Fi</span></h4><p><span data-l="pl">Ostrzeżenie w sieci bez hasła i podpowiedź, by włączyć VPN.</span><span data-l="en">A warning on networks without a password and a hint to turn on the VPN.</span></p></div>
+      </div>
+
+      <div class="demo">
+        <label for="demo-in"><span data-l="pl">Wypróbuj: wklej podejrzany link</span><span data-l="en">Try it: paste a suspicious link</span></label>
+        <div class="demo-row">
+          <input id="demo-in" type="text" autocomplete="off" spellcheck="false" placeholder="inpost-doplata-paczka.xyz/pl">
+          <button type="button" id="demo-btn"><span data-l="pl">Sprawdź</span><span data-l="en">Check</span></button>
+        </div>
+        <div class="verdict" id="demo-out"></div>
+        <small><span data-l="pl">Demo na stronie stosuje te same reguły podszywania się co aplikacja. Pełne sprawdzenie w bazie stron działa w aplikacji.</span><span data-l="en">This demo uses the same impersonation rules as the app. The full site-database check runs in the app.</span></small>
+      </div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="ph-band">
+          <small data-l="pl">Stan ochrony</small><small data-l="en">Protection status</small>
+          <h5 data-l="pl">Telefon jest chroniony</h5><h5 data-l="en">Your phone is protected</h5>
+          <p data-l="pl">Nowe aplikacje są sprawdzane automatycznie.</p><p data-l="en">New apps are checked automatically.</p>
+          <div class="ph-btn"><b data-l="pl">Skanuj aplikacje</b><b data-l="en">Scan apps</b><span data-l="pl">Wszystkie zainstalowane aplikacje</span><span data-l="en">All installed apps</span></div>
+        </div>
+        <div class="ph-rows">
+          <div class="ph-row"><div><span data-l="pl">Baza wirusów</span><span data-l="en">Virus database</span><span data-l="pl">aktualizacja: dziś</span><span data-l="en">updated: today</span></div><b data-l="pl">Aktualna</b><b data-l="en">Current</b></div>
+          <div class="ph-row"><div><span data-l="pl">Skanuj nowe aplikacje</span><span data-l="en">Scan new apps</span></div><div class="sw"></div></div>
+          <div class="ph-row"><div><span data-l="pl">Sieć</span><span data-l="en">Network</span><span data-l="pl">Wi-Fi zabezpieczone hasłem</span><span data-l="en">Password-protected Wi-Fi</span></div><i></i></div>
+          <div class="ph-row"><div><span>VPN</span></div><span data-l="pl">Połączono · NL</span><span data-l="en">Connected · NL</span></div>
+          <div class="ph-row"><div><span data-l="pl">Stan telefonu</span><span data-l="en">Phone security</span></div><span data-l="pl">Wszystko w porządku</span><span data-l="en">All good</span></div>
+          <div class="ph-row"><div><span data-l="pl">Sprawdź link</span><span data-l="en">Check a link</span></div><span>›</span></div>
+        </div>
+        <div class="ph-nav"><div class="on" data-l="pl">Pulpit</div><div class="on" data-l="en">Home</div><div data-l="pl">Skaner</div><div data-l="en">Scanner</div><div data-l="pl">Narzędzia</div><div data-l="en">Tools</div><div>VPN</div><div data-l="pl">Ustawienia</div><div data-l="en">Settings</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POBIERANIE ================= -->
+<section id="download" class="download">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--mint)"><span data-l="pl">Pobierz</span><span data-l="en">Download</span></p>
+    <h2><span data-l="pl">Za darmo. Bez rejestracji. Od razu.</span><span data-l="en">Free. No sign-up. Right now.</span></h2>
+    <p class="intro"><span data-l="pl">Wersja 1.0.0. Pobierasz bezpośrednio z tej strony – bez instalatorów pośredniczących i dodatków.</span><span data-l="en">Version 1.0.0. Downloaded straight from this page – no wrapper installers, no extras.</span></p>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.2 4.5v7H3zM11.2 4.35 21 3v8.5h-9.8zM3 12.5h7.2v7L3 18.5zM11.2 12.5H21V21l-9.8-1.35z"/></svg>Windows</h3>
+        <p class="req"><span data-l="pl">Windows 10 (1607+) i Windows 11 · x64, x86, ARM · 0,7 MB</span><span data-l="en">Windows 10 (1607+) and Windows 11 · x64, x86, ARM · 0.7 MB</span></p>
+        <ol>
+          <li><span data-l="pl">Uruchom <b>ZenGuard-Setup.exe</b> i potwierdź uprawnienia administratora (jak każdy antywirus).</span><span data-l="en">Run <b>ZenGuard-Setup.exe</b> and allow administrator rights (like any antivirus).</span></li>
+          <li><span data-l="pl">Jeśli Windows pokaże „System Windows ochronił ten komputer”, kliknij „Więcej informacji” → „Uruchom mimo to”. Program jest nowy i nie ma jeszcze reputacji w SmartScreen.</span><span data-l="en">If Windows says “Windows protected your PC”, click “More info” → “Run anyway”. The program is new and has no SmartScreen reputation yet.</span></li>
+          <li><span data-l="pl">Wybierz opcje (np. Tor, WireGuard) – baza wirusów pobierze się sama.</span><span data-l="en">Pick options (e.g. Tor, WireGuard) – the virus database downloads itself.</span></li>
+        </ol>
+        <a class="btn btn-primary" href="download/ZenGuard-Setup.exe" download data-dl="windows"><span><b data-l="pl">Pobierz ZenGuard-Setup.exe</b><b data-l="en">Download ZenGuard-Setup.exe</b></span></a>
+        <div class="hash"><b>SHA-256</b>7812a83b77a68901683426a92eca97c9eca4f06d12509509fc27047a071f3727</div>
+      </div>
+      <div class="dl-card">
+        <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="#3CCF91" aria-hidden="true"><path d="M6 9h12v8.5a1.5 1.5 0 0 1-1.5 1.5H15v2.5a1.25 1.25 0 0 1-2.5 0V19h-1v2.5a1.25 1.25 0 0 1-2.5 0V19H7.5A1.5 1.5 0 0 1 6 17.5zM3.75 9A1.25 1.25 0 0 1 5 10.25v5.5a1.25 1.25 0 0 1-2.5 0v-5.5A1.25 1.25 0 0 1 3.75 9m16.5 0a1.25 1.25 0 0 1 1.25 1.25v5.5a1.25 1.25 0 0 1-2.5 0v-5.5A1.25 1.25 0 0 1 20.25 9M15.5 3.1l1.2-1.7a.3.3 0 0 0-.5-.3L15 2.8A6.5 6.5 0 0 0 12 2a6.5 6.5 0 0 0-3 .8L7.8 1.1a.3.3 0 0 0-.5.3l1.2 1.7A5.9 5.9 0 0 0 6 8h12a5.9 5.9 0 0 0-2.5-4.9"/></svg>Android</h3>
+        <p class="req"><span data-l="pl">Android 8.0 lub nowszy · 3,4 MB · podpisany cyfrowo</span><span data-l="en">Android 8.0 or newer · 3.4 MB · digitally signed</span></p>
+        <ol>
+          <li><span data-l="pl">Pobierz plik na telefonie i otwórz go z powiadomienia lub folderu „Pobrane”.</span><span data-l="en">Download the file on your phone and open it from the notification or the Downloads folder.</span></li>
+          <li><span data-l="pl">Zezwól na instalację z tego źródła (przeglądarka lub menedżer plików).</span><span data-l="en">Allow installs from this source (browser or file manager).</span></li>
+          <li><span data-l="pl">Jeśli Play Protect pokaże „Nieznana aplikacja”, wybierz „Więcej szczegółów” → „Zainstaluj mimo to” – tak jest z każdą aplikacją spoza Google Play.</span><span data-l="en">If Play Protect says “Unknown app”, choose “More details” → “Install anyway” – this happens with every app from outside Google Play.</span></li>
+        </ol>
+        <a class="btn btn-light" href="download/ZenGuard-1.0.0.apk" download data-dl="android"><span><b data-l="pl">Pobierz ZenGuard-1.0.0.apk</b><b data-l="en">Download ZenGuard-1.0.0.apk</b></span></a>
+        <div class="hash"><b>SHA-256</b>7530997d6b0c27aaee8ccf32a62f5e164cd34a3287d675e118eab69678b11477</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRYWATNOŚĆ + FAQ ================= -->
+<section id="faq">
+  <div class="wrap two">
+    <div>
+      <p class="kicker"><span data-l="pl">Prywatność</span><span data-l="en">Privacy</span></p>
+      <h2 style="font-size:clamp(28px,3.2vw,38px)"><span data-l="pl">Twoje pliki zostają u Ciebie</span><span data-l="en">Your files stay with you</span></h2>
+      <ul class="privacy-list">
+        <li><b><span data-l="pl">Skanowanie odbywa się na Twoim urządzeniu</span><span data-l="en">Scanning happens on your device</span></b><span data-l="pl">Żaden plik, nazwa pliku ani adres strony nie jest wysyłany do internetu.</span><span data-l="en">No file, file name or web address is ever uploaded.</span></li>
+        <li><b><span data-l="pl">Serwer ZenGuard dostaje tylko pytanie o aktualizację</span><span data-l="en">The ZenGuard server only gets an update request</span></b><span data-l="pl">Bez kont, bez identyfikatorów, bez analityki i reklam.</span><span data-l="en">No accounts, no identifiers, no analytics or ads.</span></li>
+        <li><b><span data-l="pl">Bez kluczy i haseł w programie</span><span data-l="en">No keys or secrets in the program</span></b><span data-l="pl">Baza jest pobierana wyłącznie z własnego serwera ZenGuard.</span><span data-l="en">The database comes only from ZenGuard's own server.</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="kicker">FAQ</p>
+      <details open>
+        <summary><span data-l="pl">Czy ZenGuard jest naprawdę darmowy?</span><span data-l="en">Is ZenGuard really free?</span></summary>
+        <p><span data-l="pl">Tak. Bez wersji premium, bez reklam i bez zbierania danych.</span><span data-l="en">Yes. No premium tier, no ads and no data collection.</span></p>
+      </details>
+      <details>
+        <summary><span data-l="pl">Czy mam wyłączyć Windows Defendera?</span><span data-l="en">Should I turn off Windows Defender?</span></summary>
+        <p><span data-l="pl">Nie. ZenGuard działa obok Defendera jako dodatkowa, niezależna warstwa ochrony i nie powoduje konfliktów.</span><span data-l="en">No. ZenGuard runs alongside Defender as an extra, independent layer and does not cause conflicts.</span></p>
+      </details>
+      <details>
+        <summary><span data-l="pl">Dlaczego Windows ostrzega przy instalacji?</span><span data-l="en">Why does Windows warn me during setup?</span></summary>
+        <p><span data-l="pl">SmartScreen ostrzega przed każdym nowym programem, który nie zebrał jeszcze reputacji. Sumę SHA-256 pliku możesz porównać z tą na stronie.</span><span data-l="en">SmartScreen warns about every new program that has not built up reputation yet. You can compare the file's SHA-256 with the one on this page.</span></p>
+      </details>
+      <details>
+        <summary><span data-l="pl">Jak często aktualizuje się baza wirusów?</span><span data-l="en">How often is the virus database updated?</span></summary>
+        <p><span data-l="pl">Serwer ZenGuard odświeża ją co godzinę. Program pobiera nowości o własnej, losowej porze – tylko zmiany, zwykle kilka kB.</span><span data-l="en">The ZenGuard server refreshes it every hour. The program fetches changes at its own random time – usually just a few kB.</span></p>
+      </details>
+      <details>
+        <summary><span data-l="pl">Skąd wziąć serwery VPN?</span><span data-l="en">Where do I get VPN servers?</span></summary>
+        <p><span data-l="pl">Najprościej z darmowego Proton VPN Free – ZenGuard ma wbudowaną instrukcję. Działa też każdy własny serwer WireGuard.</span><span data-l="en">The easiest way is the free Proton VPN Free – ZenGuard has a built-in guide. Any WireGuard server of your own works too.</span></p>
+      </details>
+      <details>
+        <summary><span data-l="pl">Jak odinstalować?</span><span data-l="en">How do I uninstall?</span></summary>
+        <p><span data-l="pl">Przez „Aplikacje i funkcje” w Windows. Deinstalator usuwa wszystko, co dodał ZenGuard – także Tora, tunele VPN i przywraca ustawienia proxy.</span><span data-l="en">Via “Apps &amp; features” in Windows. The uninstaller removes everything ZenGuard added – including Tor and VPN tunnels – and restores proxy settings.</span></p>
+      </details>
+      <details>
+        <summary><span data-l="pl">Potrzebuję pomocy</span><span data-l="en">I need help</span></summary>
+        <p><span data-l="pl">Napisz na naszym <a href="https://discord.gg/U5fzuzbgkF">Discordzie</a> – odpowiadamy na pytania, zgłoszenia błędów i propozycje.</span><span data-l="en">Write on our <a href="https://discord.gg/U5fzuzbgkF">Discord</a> – we answer questions, bug reports and ideas.</span></p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.png" alt="">ZenGuard</a>
+    <span>ZenGuard 1.0.0 · made by <a href="https://github.com/OskarTrzaskawka">Oskar Trzaskawka</a></span>
+    <span><a href="https://discord.gg/U5fzuzbgkF"><span data-l="pl">Pomoc na Discordzie</span><span data-l="en">Support on Discord</span></a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, current = 0;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function setLang(l) {
+    root.setAttribute('data-lang', l);
+    root.lang = l;
+    document.title = l === 'pl' ? 'ZenGuard – antywirus, VPN i Tor w jednym' : 'ZenGuard – antivirus, VPN and Tor in one';
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    document.querySelectorAll('img[data-shot]').forEach(function (img) { img.src = 'img/' + l + '-' + img.dataset.shot + '.png'; });
+    store('zg-lang', l);
+  }
+  var q = new URLSearchParams(location.search).get('lang');
+  var initial = q || store('zg-lang') || ((navigator.language || 'pl').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en');
+  setLang(initial === 'en' ? 'en' : 'pl');
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+
+  // galeria
+  var img = document.getElementById('gal-img');
+  function show(i) {
+    current = i;
+    img.dataset.shot = String(i);
+    img.src = 'img/' + root.getAttribute('data-lang') + '-' + i + '.png';
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.tab === i)); });
+    document.querySelectorAll('.pane').forEach(function (p) { p.hidden = +p.dataset.pane !== i; });
+  }
+  document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.tab); }); });
+  // wczytaj z wyprzedzeniem, żeby przełączanie było natychmiastowe
+  ['pl', 'en'].forEach(function (l) { for (var i = 0; i < 5; i++) { var p = new Image(); p.src = 'img/' + l + '-' + i + '.png'; } });
+
+  // pojawianie się przy przewijaniu
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+
+  // demo sprawdzania linku – te same reguły podszywania się co w aplikacji
+  var brands = {
+    inpost: ['inpost.pl', 'inpost.eu'], allegro: ['allegro.pl', 'allegrolokalnie.pl'], olx: ['olx.pl', 'olx.com'],
+    dpd: ['dpd.com.pl', 'dpd.com'], pocztex: ['pocztex.pl', 'poczta-polska.pl'], pkobp: ['pkobp.pl'], ipko: ['ipko.pl'],
+    mbank: ['mbank.pl'], ing: ['ing.pl', 'ing.com'], santander: ['santander.pl'], pekao: ['pekao.com.pl'],
+    mobywatel: ['mobywatel.gov.pl', 'gov.pl'], vinted: ['vinted.pl', 'vinted.com'], blik: ['blik.com'],
+    revolut: ['revolut.com'], paypal: ['paypal.com'], netflix: ['netflix.com'], facebook: ['facebook.com'],
+    dhl: ['dhl.com', 'dhl.pl'], orlen: ['orlen.pl']
+  };
+  var shorteners = ['bit.ly', 'tinyurl.com', 't.ly', 'is.gd', 'cutt.ly', 'rb.gy', 'shorturl.at', 'tiny.pl', 'goo.gl'];
+  var risky = ['xyz', 'top', 'click', 'icu', 'buzz', 'cyou', 'sbs', 'rest', 'cfd', 'monster', 'quest', 'lol', 'bond', 'zip', 'mov', 'tk', 'ml', 'live', 'support'];
+  function registrable(h) {
+    var p = h.split('.'); if (p.length <= 2) return h;
+    var take = p[p.length - 1].length === 2 && ['com', 'net', 'org', 'gov', 'edu', 'co'].indexOf(p[p.length - 2]) >= 0 ? 3 : 2;
+    return p.slice(-take).join('.');
+  }
+  var T = {
+    pl: { none: 'Nie znaleziono linku.', bad: 'Niebezpieczny link – nie otwieraj', warn: 'Podejrzany link – zachowaj ostrożność', ok: 'Brak typowych sygnałów oszustwa',
+          brand: function (b, o) { return 'Udaje markę ' + b + ', ale nie należy do niej (prawdziwa strona: ' + o + ')'; },
+          ip: 'Adres IP zamiast nazwy strony', idn: 'Znaki udające zwykłe litery', short: 'Skrócony link – nie widać, dokąd prowadzi',
+          tld: function (t) { return 'Domena .' + t + ' – często używana przez oszustów'; }, at: 'Znak @ w adresie ukrywa prawdziwy adres', okd: 'W aplikacji link sprawdzisz dodatkowo w bazie 376 tys. złośliwych stron.' },
+    en: { none: 'No link found.', bad: 'Dangerous link – do not open', warn: 'Suspicious link – be careful', ok: 'No common scam signals',
+          brand: function (b, o) { return 'Pretends to be ' + b + ' but does not belong to it (real site: ' + o + ')'; },
+          ip: 'An IP address instead of a site name', idn: 'Characters imitating normal letters', short: 'Shortened link – you cannot see where it leads',
+          tld: function (t) { return '.' + t + ' domain – often used by scammers'; }, at: 'An @ sign hides the real address', okd: 'In the app the link is also checked against 376K malicious sites.' }
+  };
+  function check() {
+    var t = T[root.getAttribute('data-lang')], out = document.getElementById('demo-out');
+    var raw = document.getElementById('demo-in').value.trim();
+    var m = raw.match(/((?:https?:\/\/)?[a-z0-9¡-￿][a-z0-9¡-￿.-]*\.[a-z¡-￿]{2,}[^\s]*)/i);
+    out.style.display = 'block';
+    if (!m) { out.className = 'verdict warn'; out.textContent = t.none; return; }
+    var u; try { u = new URL(/^https?:\/\//i.test(m[1]) ? m[1] : 'https://' + m[1]); } catch (e) { out.className = 'verdict warn'; out.textContent = t.none; return; }
+    var host = u.hostname.toLowerCase(), reg = registrable(host), reasons = [], level = 0;
+    var tokens = host.split(/[.-]/);
+    for (var b in brands) {
+      var hit = b.length <= 4 ? tokens.indexOf(b) >= 0 : host.replace(/-/g, '').indexOf(b) >= 0;
+      var official = brands[b].some(function (o) { return host === o || host.slice(-o.length - 1) === '.' + o; });
+      if (hit && !official) { level = 2; reasons.push(t.brand(b.charAt(0).toUpperCase() + b.slice(1), brands[b][0])); break; }
+    }
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) { level = Math.max(level, 1); reasons.push(t.ip); }
+    if (host.indexOf('xn--') >= 0) { level = Math.max(level, 1); reasons.push(t.idn); }
+    if (shorteners.indexOf(reg) >= 0) { level = Math.max(level, 1); reasons.push(t.short); }
+    var tld = host.split('.').pop(); if (risky.indexOf(tld) >= 0) { level = Math.max(level, 1); reasons.push(t.tld(tld)); }
+    if (u.username) { level = Math.max(level, 1); reasons.push(t.at); }
+    out.className = 'verdict' + (level === 2 ? ' bad' : level === 1 ? ' warn' : '');
+    out.innerHTML = '';
+    var h = document.createElement('b'); h.textContent = (level === 2 ? t.bad : level === 1 ? t.warn : t.ok) + ' · ' + host; out.appendChild(h);
+    (reasons.length ? reasons : [t.okd]).forEach(function (r) { var d = document.createElement('div'); d.textContent = '• ' + r; out.appendChild(d); });
+  }
+  // ---------- statystyki na żywo ----------
+  var API = 'https://update.themurphybot.com';
+  var lastStats = null;
+  function fmt(n) { return Math.round(n).toLocaleString(root.getAttribute('data-lang') === 'pl' ? 'pl-PL' : 'en-US'); }
+  function countUp(el, to) {
+    var from = parseInt((el.dataset.v || '0'), 10) || 0;
+    el.dataset.v = String(to);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { el.textContent = fmt(to); return; }
+    var t0 = null, dur = 1200;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(from + (to - from) * e);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function renderStats(s) {
+    lastStats = s;
+    var map = {
+      devices: s.devices.last30Days, downloads: s.downloads.total, threats: s.threatsBlocked.total,
+      signatures: s.database.pc, websites: s.database.websites, android: s.database.android
+    };
+    document.querySelectorAll('[data-stat]').forEach(function (el) {
+      var k = el.dataset.stat;
+      if (k === 'updated') {
+        if (s.lastUpdate) el.textContent = new Date(s.lastUpdate).toLocaleString(root.getAttribute('data-lang') === 'pl' ? 'pl-PL' : 'en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      } else if (map[k] !== undefined) countUp(el, map[k]);
+    });
+  }
+  function loadStats() {
+    fetch(API + '/v1/stats', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (s) { if (s) renderStats(s); }).catch(function () { /* serwer niedostępny – zostają ostatnie znane liczby */ });
+  }
+  loadStats();
+  setInterval(loadStats, 60000);
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { if (lastStats) { document.querySelectorAll('[data-stat]').forEach(function (el) { el.dataset.v = '0'; }); renderStats(lastStats); } }); });
+
+  // pobranie: plik idzie prosto z tej strony, a serwer dostaje tylko sygnał do licznika
+  document.querySelectorAll('a[data-dl]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { navigator.sendBeacon(API + '/dl/' + a.dataset.dl); } catch (e) { }
+    });
+  });
+
+  document.getElementById('demo-btn').addEventListener('click', check);
+  document.getElementById('demo-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+})();
+</script>
+</body>
+</html>
