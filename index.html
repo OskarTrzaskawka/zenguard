@@ -156,7 +156,7 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.025em;margin
 .download{background:var(--ink);color:#fff}
 .download h2{color:#fff}
 .download .intro{color:#C9CED4}
-.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .dl-card{border:1px solid var(--line-d);border-radius:12px;padding:30px;background:var(--ink2);display:flex;flex-direction:column}
 .dl-card h3{margin:0 0 4px;font-size:24px;display:flex;align-items:center;gap:12px}
 .dl-card .req{color:var(--sub-d);margin:0 0 22px;font-size:15px}
@@ -195,6 +195,14 @@ details p{color:var(--sub);margin:10px 0 0}
 .new-chip{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-size:14px;color:#fff;text-decoration:none;border:1px solid var(--line-d);border-radius:999px;padding:6px 14px 6px 6px}
 .new-chip b{background:var(--jade);border-radius:999px;padding:1px 9px;font-size:12px}
 .new-chip:hover{border-color:#4A515A}
+
+/* ZenCleaner na Androida */
+.zca{margin-top:72px;display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;background:var(--soft);border-radius:16px;padding:44px}
+.zca h3{font-size:30px;letter-spacing:-.02em;line-height:1.15;margin:0 0 10px}
+.zca p{color:var(--sub);margin:0 0 16px}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.phones img{width:100%;height:auto;border-radius:18px;border:6px solid #0E1013;box-shadow:0 20px 40px rgba(21,24,28,.18);background:#fff}
+@media (max-width:980px){.zca{grid-template-columns:1fr;padding:28px}}
 
 /* stopka */
 footer{background:var(--ink);color:var(--sub-d);padding:44px 0;border-top:1px solid var(--line-d);font-size:14px}
@@ -261,7 +269,7 @@ footer a{color:#fff}
       <span data-l="pl">Wersja 1.0.0 · Windows i Android · za darmo</span>
       <span data-l="en">Version 1.0.0 · Windows and Android · free</span>
     </span>
-    <a class="new-chip" href="#zencleaner"><b data-l="pl">Nowość</b><b data-l="en">New</b><span data-l="pl">ZenCleaner – czyszczenie i przyspieszanie Windows</span><span data-l="en">ZenCleaner – clean up and speed up Windows</span></a>
+    <a class="new-chip" href="#zencleaner"><b data-l="pl">Nowość</b><b data-l="en">New</b><span data-l="pl">ZenCleaner – czyszczenie Windows i Androida</span><span data-l="en">ZenCleaner – cleaner for Windows and Android</span></a>
     <h1>
       <span data-l="pl">Antywirus, VPN i&nbsp;Tor. <em>W&nbsp;jednym.</em></span>
       <span data-l="en">Antivirus, VPN and&nbsp;Tor. <em>In&nbsp;one.</em></span>
@@ -480,7 +488,7 @@ footer a{color:#fff}
       <div class="stat"><b data-stat="c_cleanups">—</b><span data-l="pl">czyszczeń</span><span data-l="en">cleanups</span></div>
     </div>
 
-    <div class="tabs ztabs" role="tablist"><button type="button" data-ztab="0" aria-selected="true"><span data-l="pl">Pulpit i ocena</span><span data-l="en">Dashboard and score</span></button><button type="button" data-ztab="1" aria-selected="false"><span data-l="pl">Czyszczenie</span><span data-l="en">Cleaner</span></button><button type="button" data-ztab="2" aria-selected="false"><span data-l="pl">Ulepszenia</span><span data-l="en">Tweaks</span></button><button type="button" data-ztab="3" aria-selected="false"><span data-l="pl">Sterowniki</span><span data-l="en">Drivers</span></button><button type="button" data-ztab="4" aria-selected="false"><span data-l="pl">Naprawa</span><span data-l="en">Repair</span></button></div>
+    <div class="tabs ztabs" role="tablist"><button type="button" data-ztab="0" aria-selected="true"><span data-l="pl">Pulpit i ocena</span><span data-l="en">Dashboard and score</span></button><button type="button" data-ztab="1" aria-selected="false"><span data-l="pl">Czyszczenie</span><span data-l="en">Cleaner</span></button><button type="button" data-ztab="2" aria-selected="false"><span data-l="pl">Tryby</span><span data-l="en">Modes</span></button><button type="button" data-ztab="3" aria-selected="false"><span data-l="pl">Sterowniki</span><span data-l="en">Drivers</span></button><button type="button" data-ztab="4" aria-selected="false"><span data-l="pl">Naprawa</span><span data-l="en">Repair</span></button></div>
     <div class="gallery">
       <div class="frame"><img id="zgal-img" data-zshot="0" src="img/zc-pl-0.png" width="1620" height="1080" alt="ZenCleaner" loading="lazy"></div>
       <div>
@@ -493,8 +501,8 @@ footer a{color:#fff}
           <p><span data-l="pl">Każda kategoria z rozmiarem i opisem. Pliki z ostatnich 2 godzin i pliki w użyciu są pomijane, prywatność domyślnie wyłączona.</span><span data-l="en">Every category with its size and description. Files from the last 2 hours and files in use are skipped, privacy items are off by default.</span></p>
         </div>
         <div class="zpane" data-zpane="2" hidden>
-          <h3><span data-l="pl">Przełączniki z prawdziwym stanem</span><span data-l="en">Switches showing the real state</span></h3>
-          <p><span data-l="pl">Każde ulepszenie czyta aktualne ustawienie z Windows i daje się cofnąć tym samym przełącznikiem.</span><span data-l="en">Every tweak reads the current setting from Windows and can be undone with the same switch.</span></p>
+          <h3><span data-l="pl">Gra, wydajność, oszczędzanie, cisza</span><span data-l="en">Gaming, performance, power saving, quiet</span></h3>
+          <p><span data-l="pl">Jeden przycisk zmienia plan zasilania, powiadomienia, mysz i efekty. Przed włączeniem zapisuje Twoje ustawienia, a „Wyłącz” przywraca je dokładnie – także po restarcie.</span><span data-l="en">One button changes the power plan, notifications, mouse and effects. It saves your settings first, and “Turn off” restores them exactly – even after a restart.</span></p>
         </div>
         <div class="zpane" data-zpane="3" hidden>
           <h3><span data-l="pl">Tylko oficjalne źródła</span><span data-l="en">Official sources only</span></h3>
@@ -527,9 +535,9 @@ footer a{color:#fff}
       <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4M21 15l-4 4"/></svg></div>
         <h4><span data-l="pl">Deinstalator i aplikacje Windows</span><span data-l="en">Uninstaller and Windows apps</span></h4><p><span data-l="pl">Odinstalowanie z wyszukiwaniem resztek oraz usuwanie preinstalowanych aplikacji (Candy Crush, TikTok, Clipchamp i inne).</span><span data-l="en">Uninstall with leftover search and removal of preinstalled apps (Candy Crush, TikTok, Clipchamp and more).</span></p></div>
       <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
-        <h4><span data-l="pl">RAM, tryb gry i ulepszenia</span><span data-l="en">RAM, game mode and tweaks</span></h4><p><span data-l="pl">Zwalnianie RAM, plan „Najwyższa wydajność”, Game DVR, myszka bez akceleracji, wyłączenie reklam, Bing, Copilota i Recall, klasyczne menu Windows 11.</span><span data-l="en">Free RAM, “Ultimate performance” plan, Game DVR, raw mouse input, no ads, Bing, Copilot or Recall, classic Windows 11 menu.</span></p></div>
+        <h4><span data-l="pl">Tryby, RAM i ulepszenia</span><span data-l="en">Modes, RAM and tweaks</span></h4><p><span data-l="pl">Tryb gry, maksymalnej wydajności, oszczędzania energii i ciszy – z przywracaniem poprzednich ustawień. Zwalnianie RAM, wyłączenie reklam, Copilota i Recall, klasyczne menu Windows 11.</span><span data-l="en">Game, maximum performance, power saving and quiet modes – with your previous settings restored. Free RAM, no ads, Copilot or Recall, classic Windows 11 menu.</span></p></div>
       <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg></div>
-        <h4><span data-l="pl">Sieć i Wi-Fi</span><span data-l="en">Network and Wi-Fi</span></h4><p><span data-l="pl">Zapisane hasła Wi-Fi, siła sygnału i pasmo, test i wybór najszybszego DNS, test prędkości i reset sieci.</span><span data-l="en">Saved Wi-Fi passwords, signal strength and band, fastest-DNS test and switch, speed test and network reset.</span></p></div>
+        <h4><span data-l="pl">Sieć, Wi-Fi i LAN</span><span data-l="en">Network, Wi-Fi and LAN</span></h4><p><span data-l="pl">Wi-Fi i kabel (wykrywa za wolne łącze 100 Mb/s), zapisane hasła Wi-Fi, test i wybór najszybszego DNS, test prędkości i reset sieci.</span><span data-l="en">Wi-Fi and cable (detects a slow 100 Mb/s link), saved Wi-Fi passwords, fastest-DNS test and switch, speed test and network reset.</span></p></div>
       <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
         <h4><span data-l="pl">Naprawa i dysk</span><span data-l="en">Repair and disk</span></h4><p><span data-l="pl">SFC, DISM, naprawa Windows Update, drukowania i wyszukiwania. Duplikaty, duże pliki i stan dysków SMART.</span><span data-l="en">SFC, DISM, fixes for Windows Update, printing and search. Duplicates, large files and SMART drive health.</span></p></div>
     </div>
@@ -540,6 +548,28 @@ footer a{color:#fff}
         <span><b data-l="pl">Pobierz ZenCleaner</b><b data-l="en">Download ZenCleaner</b><small><span data-l="pl">0,7 MB</span><span data-l="en">0.7 MB</span> · Windows 10 / 11</small></span>
       </a>
       <span class="note"><span data-l="pl">Działa obok ZenGuard albo samodzielnie.</span><span data-l="en">Works alongside ZenGuard or on its own.</span></span>
+    </div>
+
+    <div class="zca">
+      <div>
+        <p class="kicker"><span data-l="pl">Również na Androida</span><span data-l="en">Also for Android</span></p>
+        <h3><span data-l="pl">ZenCleaner w telefonie</span><span data-l="en">ZenCleaner on your phone</span></h3>
+        <p><span data-l="pl">Usuwa miniatury, stare instalatory APK, dzienniki, obejrzane statusy WhatsApp i puste foldery. Pokazuje, które aplikacje zajmują najwięcej i których nie używasz, znajduje duże pliki i duplikaty, mierzy internet i wybiera najszybszy DNS.</span><span data-l="en">Removes thumbnails, old APK installers, logs, viewed WhatsApp statuses and empty folders. Shows which apps take up the most space and which you don't use, finds large files and duplicates, tests your internet and picks the fastest DNS.</span></p>
+        <ul class="ticks">
+          <li><span data-l="pl">Android 8 lub nowszy · 0,1 MB · podpisany cyfrowo</span><span data-l="en">Android 8 or newer · 0.1 MB · digitally signed</span></li>
+          <li><span data-l="pl">Bez reklam, bez konta i bez śledzenia</span><span data-l="en">No ads, no account and no tracking</span></li>
+          <li><span data-l="pl">Uczciwie: Android nie pozwala aplikacjom czyścić cache innych aplikacji – ZenCleaner pokaże, gdzie go jest najwięcej, i otworzy właściwy ekran</span><span data-l="en">Honestly: Android doesn't let apps clear other apps' cache – ZenCleaner shows where most of it is and opens the right screen</span></li>
+        </ul>
+        <a class="btn btn-primary" style="margin-top:18px" href="download/ZenCleaner-1.0.0.apk" download data-dl="cleaner-android">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8.5a1.5 1.5 0 0 1-1.5 1.5H15v2.5a1.25 1.25 0 0 1-2.5 0V19h-1v2.5a1.25 1.25 0 0 1-2.5 0V19H7.5A1.5 1.5 0 0 1 6 17.5zM3.75 9A1.25 1.25 0 0 1 5 10.25v5.5a1.25 1.25 0 0 1-2.5 0v-5.5A1.25 1.25 0 0 1 3.75 9m16.5 0a1.25 1.25 0 0 1 1.25 1.25v5.5a1.25 1.25 0 0 1-2.5 0v-5.5A1.25 1.25 0 0 1 20.25 9M15.5 3.1l1.2-1.7a.3.3 0 0 0-.5-.3L15 2.8A6.5 6.5 0 0 0 12 2a6.5 6.5 0 0 0-3 .8L7.8 1.1a.3.3 0 0 0-.5.3l1.2 1.7A5.9 5.9 0 0 0 6 8h12a5.9 5.9 0 0 0-2.5-4.9"/></svg>
+          <span><b data-l="pl">Pobierz na Androida</b><b data-l="en">Download for Android</b><small>ZenCleaner-1.0.0.apk</small></span>
+        </a>
+      </div>
+      <div class="phones">
+        <img data-ashot="0" src="img/zca-pl-0.png" width="540" height="1071" alt="ZenCleaner Android" loading="lazy">
+        <img data-ashot="1" src="img/zca-pl-1.png" width="540" height="1071" alt="" loading="lazy">
+        <img data-ashot="2" src="img/zca-pl-2.png" width="540" height="1071" alt="" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
@@ -582,7 +612,18 @@ footer a{color:#fff}
           <li><span data-l="pl">Kliknij „Skanuj komputer” na pulpicie programu.</span><span data-l="en">Click “Scan PC” on the program's dashboard.</span></li>
         </ol>
         <a class="btn btn-primary" href="download/ZenCleaner-Setup.exe" download data-dl="cleaner"><span><b data-l="pl">Pobierz ZenCleaner-Setup.exe</b><b data-l="en">Download ZenCleaner-Setup.exe</b></span></a>
-        <div class="hash"><b>SHA-256</b>7a487c1f0616112323c6eeba6c635647abc3ad7d37b5a40980757ededd476604</div>
+        <div class="hash"><b>SHA-256</b>ad0ba4dd30afdabe5ac9dc0f03e3f0bd1e5ed9068960a5d27b1e8a979f70a3e8</div>
+      </div>
+      <div class="dl-card">
+        <h3><svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><path fill="#0B8A5F" d="M22,4 H78 A18,18 0 0 1 96,22 V78 A18,18 0 0 1 78,96 H22 A18,18 0 0 1 4,78 V22 A18,18 0 0 1 22,4 Z"/><path d="M75.43,46.59 A26,26 0 1 1 54.51,26.39" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path fill="#fff" d="M71,21 L72.6,28.4 80,30 72.6,31.6 71,39 69.4,31.6 62,30 69.4,28.4 Z"/></svg>ZenCleaner Android</h3>
+        <p class="req"><span data-l="pl">Android 8.0 lub nowszy · 0,1 MB · podpisany cyfrowo</span><span data-l="en">Android 8.0 or newer · 0.1 MB · digitally signed</span></p>
+        <ol>
+          <li><span data-l="pl">Pobierz plik na telefonie i otwórz go z folderu „Pobrane”.</span><span data-l="en">Download the file on your phone and open it from Downloads.</span></li>
+          <li><span data-l="pl">Zezwól na instalację z tego źródła. Jeśli Play Protect zapyta, wybierz „Zainstaluj mimo to”.</span><span data-l="en">Allow installs from this source. If Play Protect asks, choose “Install anyway”.</span></li>
+          <li><span data-l="pl">W aplikacji zezwól na dostęp do plików i dotknij „Skanuj telefon”.</span><span data-l="en">In the app allow file access and tap “Scan phone”.</span></li>
+        </ol>
+        <a class="btn btn-light" href="download/ZenCleaner-1.0.0.apk" download data-dl="cleaner-android"><span><b data-l="pl">Pobierz ZenCleaner-1.0.0.apk</b><b data-l="en">Download ZenCleaner-1.0.0.apk</b></span></a>
+        <div class="hash"><b>SHA-256</b>c7c41fc641ddecfb3e1b28a4d6a2415b5683c3475cf3258c4b40ad958b89fdcb</div>
       </div>
     </div>
   </div>
@@ -663,6 +704,7 @@ footer a{color:#fff}
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
     document.querySelectorAll('img[data-shot]').forEach(function (img) { img.src = 'img/' + l + '-' + img.dataset.shot + '.png'; });
     document.querySelectorAll('img[data-zshot]').forEach(function (img) { img.src = 'img/zc-' + l + '-' + img.dataset.zshot + '.png'; });
+    document.querySelectorAll('img[data-ashot]').forEach(function (img) { img.src = 'img/zca-' + l + '-' + img.dataset.ashot + '.png'; });
     store('zg-lang', l);
   }
   var q = new URLSearchParams(location.search).get('lang');
