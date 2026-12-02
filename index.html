@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZenGuard – antywirus, VPN i Tor w jednym</title>
-<meta name="description" content="ZenGuard: darmowy antywirus z ochroną w czasie rzeczywistym, VPN WireGuard i siecią Tor w jednym lekkim programie dla Windows i Androida.">
+<meta name="description" content="ZenGuard: darmowy antywirus z ochroną w czasie rzeczywistym, VPN WireGuard i siecią Tor dla Windows i Androida. ZenCleaner: darmowe czyszczenie, sterowniki, aktualizacje programów i przyspieszanie Windows.">
 <meta property="og:title" content="ZenGuard – antywirus, VPN i Tor w jednym">
 <meta property="og:description" content="Darmowa ochrona dla Windows i Androida. Instalator 0,7 MB, 9,6 mln sygnatur, VPN, Tor.">
 <meta property="og:image" content="img/pl-0.png">
@@ -156,7 +156,7 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.025em;margin
 .download{background:var(--ink);color:#fff}
 .download h2{color:#fff}
 .download .intro{color:#C9CED4}
-.dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .dl-card{border:1px solid var(--line-d);border-radius:12px;padding:30px;background:var(--ink2);display:flex;flex-direction:column}
 .dl-card h3{margin:0 0 4px;font-size:24px;display:flex;align-items:center;gap:12px}
 .dl-card .req{color:var(--sub-d);margin:0 0 22px;font-size:15px}
@@ -180,6 +180,22 @@ summary::after{content:"+";color:var(--jade);font-size:22px;line-height:1;font-w
 details[open] summary::after{content:"–"}
 details p{color:var(--sub);margin:10px 0 0}
 
+/* ZenCleaner */
+.zc{border-top:1px solid var(--line)}
+.zc-head{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.zc-logo{width:52px;height:52px;flex:none}
+.zc-head .kicker{margin:0}
+.zc-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;margin:0 0 54px;background:var(--soft)}
+.zc-stats .stat{padding:26px 24px;border-left:1px solid var(--line)}
+.zc-stats .stat:first-child{border-left:0;padding-left:24px}
+.zc-stats .stat b{font-size:clamp(26px,3vw,36px)}
+.zc-free{display:inline-block;background:var(--jade-soft);color:var(--jade-ink);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.zc-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:44px}
+.zc-cta .note{color:var(--sub);font-size:14px}
+.new-chip{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-size:14px;color:#fff;text-decoration:none;border:1px solid var(--line-d);border-radius:999px;padding:6px 14px 6px 6px}
+.new-chip b{background:var(--jade);border-radius:999px;padding:1px 9px;font-size:12px}
+.new-chip:hover{border-color:#4A515A}
+
 /* stopka */
 footer{background:var(--ink);color:var(--sub-d);padding:44px 0;border-top:1px solid var(--line-d);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
@@ -194,7 +210,9 @@ footer a{color:#fff}
   .features{grid-template-columns:1fr 1fr}
   .feat:nth-child(n){padding:24px 20px 24px 0;border-left:0}
   .feat:nth-child(2n){padding-left:20px;border-left:1px solid var(--line)}
-  .stats .grid4{grid-template-columns:1fr 1fr}
+  .stats .grid4,.zc-stats{grid-template-columns:1fr 1fr}
+  .zc-stats .stat:nth-child(3){border-left:0}
+  .zc-stats .stat:nth-child(n+3){border-top:1px solid var(--line)}
   .stat:nth-child(3){border-left:0;padding-left:0}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
   .badge-float{display:none}
@@ -225,6 +243,7 @@ footer a{color:#fff}
     <nav class="nav">
       <a href="#features"><span data-l="pl">Funkcje</span><span data-l="en">Features</span></a>
       <a href="#android"><span data-l="pl">Telefon</span><span data-l="en">Android</span></a>
+      <a href="#zencleaner">ZenCleaner</a>
       <a href="#download"><span data-l="pl">Pobierz</span><span data-l="en">Download</span></a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -242,6 +261,7 @@ footer a{color:#fff}
       <span data-l="pl">Wersja 1.0.0 · Windows i Android · za darmo</span>
       <span data-l="en">Version 1.0.0 · Windows and Android · free</span>
     </span>
+    <a class="new-chip" href="#zencleaner"><b data-l="pl">Nowość</b><b data-l="en">New</b><span data-l="pl">ZenCleaner – czyszczenie i przyspieszanie Windows</span><span data-l="en">ZenCleaner – clean up and speed up Windows</span></a>
     <h1>
       <span data-l="pl">Antywirus, VPN i&nbsp;Tor. <em>W&nbsp;jednym.</em></span>
       <span data-l="en">Antivirus, VPN and&nbsp;Tor. <em>In&nbsp;one.</em></span>
@@ -446,12 +466,90 @@ footer a{color:#fff}
   </div>
 </section>
 
+<!-- ================= ZENCLEANER ================= -->
+<section id="zencleaner" class="zc">
+  <div class="wrap">
+    <div class="zc-head"><svg class="zc-logo" viewBox="0 0 100 100" aria-hidden="true"><path fill="#0B8A5F" d="M22,4 H78 A18,18 0 0 1 96,22 V78 A18,18 0 0 1 78,96 H22 A18,18 0 0 1 4,78 V22 A18,18 0 0 1 22,4 Z"/><path d="M75.43,46.59 A26,26 0 1 1 54.51,26.39" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path fill="#fff" d="M71,21 L72.6,28.4 80,30 72.6,31.6 71,39 69.4,31.6 62,30 69.4,28.4 Z"/></svg><p class="kicker">ZenCleaner <span class="zc-free"><span data-l="pl">nowość · za darmo</span><span data-l="en">new · free</span></span></p></div>
+    <h2><span data-l="pl">Czyści, aktualizuje i&nbsp;przyspiesza Windows.</span><span data-l="en">Cleans, updates and speeds up Windows.</span></h2>
+    <p class="intro"><span data-l="pl">Drugi program z rodziny Zen: śmieci, rejestr, resztki po starych programach, sterowniki, aktualizacje programów, RAM, sieć i naprawa systemu w jednym oknie. Bez reklam, bez wersji Pro i bez płatnych funkcji.</span><span data-l="en">The second program in the Zen family: junk, registry, leftovers of old programs, drivers, program updates, RAM, network and system repair in one window. No ads, no Pro edition and no paid features.</span></p>
+
+    <div class="zc-stats">
+      <div class="stat"><b data-stat="c_downloads">—</b><span data-l="pl">pobrań ZenCleaner</span><span data-l="en">ZenCleaner downloads</span></div>
+      <div class="stat"><b data-stat="c_users">—</b><span data-l="pl">użytkowników (30 dni)</span><span data-l="en">users (30 days)</span></div>
+      <div class="stat"><b data-stat="c_freed" data-bytes="1">—</b><span data-l="pl">łącznie zwolnionego miejsca</span><span data-l="en">total space freed</span></div>
+      <div class="stat"><b data-stat="c_cleanups">—</b><span data-l="pl">czyszczeń</span><span data-l="en">cleanups</span></div>
+    </div>
+
+    <div class="tabs ztabs" role="tablist"><button type="button" data-ztab="0" aria-selected="true"><span data-l="pl">Pulpit i ocena</span><span data-l="en">Dashboard and score</span></button><button type="button" data-ztab="1" aria-selected="false"><span data-l="pl">Czyszczenie</span><span data-l="en">Cleaner</span></button><button type="button" data-ztab="2" aria-selected="false"><span data-l="pl">Ulepszenia</span><span data-l="en">Tweaks</span></button><button type="button" data-ztab="3" aria-selected="false"><span data-l="pl">Sterowniki</span><span data-l="en">Drivers</span></button><button type="button" data-ztab="4" aria-selected="false"><span data-l="pl">Naprawa</span><span data-l="en">Repair</span></button></div>
+    <div class="gallery">
+      <div class="frame"><img id="zgal-img" data-zshot="0" src="img/zc-pl-0.png" width="1620" height="1080" alt="ZenCleaner" loading="lazy"></div>
+      <div>
+        <div class="zpane" data-zpane="0">
+          <h3><span data-l="pl">Jedno skanowanie pokazuje wszystko</span><span data-l="en">One scan shows everything</span></h3>
+          <p><span data-l="pl">Śmieci, rejestr, sterowniki, aktualizacje, resztki po programach, autostart, RAM i dysk – z oceną 0–100 i przyciskiem „Napraw wszystko”.</span><span data-l="en">Junk, registry, drivers, updates, program leftovers, startup, RAM and disk – with a 0–100 score and a “Fix everything” button.</span></p>
+        </div>
+        <div class="zpane" data-zpane="1" hidden>
+          <h3><span data-l="pl">Widzisz, co usuwasz</span><span data-l="en">You see what you remove</span></h3>
+          <p><span data-l="pl">Każda kategoria z rozmiarem i opisem. Pliki z ostatnich 2 godzin i pliki w użyciu są pomijane, prywatność domyślnie wyłączona.</span><span data-l="en">Every category with its size and description. Files from the last 2 hours and files in use are skipped, privacy items are off by default.</span></p>
+        </div>
+        <div class="zpane" data-zpane="2" hidden>
+          <h3><span data-l="pl">Przełączniki z prawdziwym stanem</span><span data-l="en">Switches showing the real state</span></h3>
+          <p><span data-l="pl">Każde ulepszenie czyta aktualne ustawienie z Windows i daje się cofnąć tym samym przełącznikiem.</span><span data-l="en">Every tweak reads the current setting from Windows and can be undone with the same switch.</span></p>
+        </div>
+        <div class="zpane" data-zpane="3" hidden>
+          <h3><span data-l="pl">Tylko oficjalne źródła</span><span data-l="en">Official sources only</span></h3>
+          <p><span data-l="pl">Windows Update zamiast nieznanych baz z sieci. Dla kart graficznych – bezpośredni link do producenta.</span><span data-l="en">Windows Update instead of unknown databases. For graphics cards – a direct link to the manufacturer.</span></p>
+        </div>
+        <div class="zpane" data-zpane="4" hidden>
+          <h3><span data-l="pl">Narzędzia naprawcze bez wiersza poleceń</span><span data-l="en">Repair tools without the command line</span></h3>
+          <p><span data-l="pl">SFC, DISM, Windows Update, sieć, ikony, drukarka, Sklep i zegar – z podglądem postępu na żywo i punktem przywracania.</span><span data-l="en">SFC, DISM, Windows Update, network, icons, printer, Store and clock – with live progress and a restore point.</span></p>
+        </div>
+        <ul class="ticks">
+          <li><span data-l="pl">Kopia rejestru i punkt przywracania przed zmianami</span><span data-l="en">Registry backup and restore point before changes</span></li>
+          <li><span data-l="pl">Usuwane pliki użytkownika trafiają do Kosza</span><span data-l="en">Removed user files go to the Recycle Bin</span></li>
+          <li><span data-l="pl">Automatyczne czyszczenie raz w tygodniu lub codziennie</span><span data-l="en">Automatic cleaning weekly or daily</span></li>
+          <li><span data-l="pl">Polski i angielski, Windows 10 i 11</span><span data-l="en">Polish and English, Windows 10 and 11</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="features" style="margin-top:64px">
+      <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div>
+        <h4><span data-l="pl">Czyszczenie śmieci</span><span data-l="en">Junk cleanup</span></h4><p><span data-l="pl">TEMP, Windows Update, raporty błędów, zrzuty pamięci, Kosz, 7 przeglądarek, Discord, Steam, Spotify, Teams, stare instalatory sterowników i Windows.old.</span><span data-l="en">TEMP, Windows Update, error reports, memory dumps, Recycle Bin, 7 browsers, Discord, Steam, Spotify, Teams, old driver installers and Windows.old.</span></p></div>
+      <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div>
+        <h4><span data-l="pl">Rejestr z kopią zapasową</span><span data-l="en">Registry with backups</span></h4><p><span data-l="pl">Tylko wpisy wskazujące na nieistniejące pliki i klucze po dawno odinstalowanych programach. Każda zmiana do przywrócenia jednym kliknięciem.</span><span data-l="en">Only entries pointing to missing files and keys left by long-uninstalled programs. Every change can be undone in one click.</span></p></div>
+      <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3zM9 14h6"/></svg></div>
+        <h4><span data-l="pl">Resztki po starych programach</span><span data-l="en">Leftovers of old programs</span></h4><p><span data-l="pl">Foldery w Program Files, ProgramData i AppData po programach odinstalowanych dawno temu – także przed ZenCleanerem. Wszystko trafia do Kosza.</span><span data-l="en">Folders in Program Files, ProgramData and AppData left by programs uninstalled long ago – even before ZenCleaner. Everything goes to the Recycle Bin.</span></p></div>
+      <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14v10H5zM8 17v3M16 17v3M8 4v3M16 4v3"/></svg></div>
+        <h4><span data-l="pl">Sterowniki z Windows Update</span><span data-l="en">Drivers from Windows Update</span></h4><p><span data-l="pl">Aktualizacje sterowników wyłącznie podpisane przez Microsoft i producentów, urządzenia bez sterownika, karta graficzna i kopia sterowników.</span><span data-l="en">Driver updates signed only by Microsoft and hardware makers, devices without drivers, graphics card info and a driver backup.</span></p></div>
+      <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div>
+        <h4><span data-l="pl">Aktualizacje programów</span><span data-l="en">Program updates</span></h4><p><span data-l="pl">Nowe wersje zainstalowanych programów jednym kliknięciem przez oficjalny menedżer winget – w innych programach to płatna funkcja.</span><span data-l="en">New versions of installed programs in one click via the official winget manager – a paid feature elsewhere.</span></p></div>
+      <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7M17 15l4 4M21 15l-4 4"/></svg></div>
+        <h4><span data-l="pl">Deinstalator i aplikacje Windows</span><span data-l="en">Uninstaller and Windows apps</span></h4><p><span data-l="pl">Odinstalowanie z wyszukiwaniem resztek oraz usuwanie preinstalowanych aplikacji (Candy Crush, TikTok, Clipchamp i inne).</span><span data-l="en">Uninstall with leftover search and removal of preinstalled apps (Candy Crush, TikTok, Clipchamp and more).</span></p></div>
+      <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h4><span data-l="pl">RAM, tryb gry i ulepszenia</span><span data-l="en">RAM, game mode and tweaks</span></h4><p><span data-l="pl">Zwalnianie RAM, plan „Najwyższa wydajność”, Game DVR, myszka bez akceleracji, wyłączenie reklam, Bing, Copilota i Recall, klasyczne menu Windows 11.</span><span data-l="en">Free RAM, “Ultimate performance” plan, Game DVR, raw mouse input, no ads, Bing, Copilot or Recall, classic Windows 11 menu.</span></p></div>
+      <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg></div>
+        <h4><span data-l="pl">Sieć i Wi-Fi</span><span data-l="en">Network and Wi-Fi</span></h4><p><span data-l="pl">Zapisane hasła Wi-Fi, siła sygnału i pasmo, test i wybór najszybszego DNS, test prędkości i reset sieci.</span><span data-l="en">Saved Wi-Fi passwords, signal strength and band, fastest-DNS test and switch, speed test and network reset.</span></p></div>
+      <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h4><span data-l="pl">Naprawa i dysk</span><span data-l="en">Repair and disk</span></h4><p><span data-l="pl">SFC, DISM, naprawa Windows Update, drukowania i wyszukiwania. Duplikaty, duże pliki i stan dysków SMART.</span><span data-l="en">SFC, DISM, fixes for Windows Update, printing and search. Duplicates, large files and SMART drive health.</span></p></div>
+    </div>
+
+    <div class="zc-cta">
+      <a class="btn btn-primary" href="download/ZenCleaner-Setup.exe" download data-dl="cleaner">
+        <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path fill="#0B8A5F" d="M22,4 H78 A18,18 0 0 1 96,22 V78 A18,18 0 0 1 78,96 H22 A18,18 0 0 1 4,78 V22 A18,18 0 0 1 22,4 Z"/><path d="M75.43,46.59 A26,26 0 1 1 54.51,26.39" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path fill="#fff" d="M71,21 L72.6,28.4 80,30 72.6,31.6 71,39 69.4,31.6 62,30 69.4,28.4 Z"/></svg>
+        <span><b data-l="pl">Pobierz ZenCleaner</b><b data-l="en">Download ZenCleaner</b><small><span data-l="pl">0,7 MB</span><span data-l="en">0.7 MB</span> · Windows 10 / 11</small></span>
+      </a>
+      <span class="note"><span data-l="pl">Działa obok ZenGuard albo samodzielnie.</span><span data-l="en">Works alongside ZenGuard or on its own.</span></span>
+    </div>
+  </div>
+</section>
+
 <!-- ================= POBIERANIE ================= -->
 <section id="download" class="download">
   <div class="wrap">
     <p class="kicker" style="color:var(--mint)"><span data-l="pl">Pobierz</span><span data-l="en">Download</span></p>
     <h2><span data-l="pl">Za darmo. Bez rejestracji. Od razu.</span><span data-l="en">Free. No sign-up. Right now.</span></h2>
-    <p class="intro"><span data-l="pl">Wersja 1.0.0. Pobierasz bezpośrednio z tej strony – bez instalatorów pośredniczących i dodatków.</span><span data-l="en">Version 1.0.0. Downloaded straight from this page – no wrapper installers, no extras.</span></p>
+    <p class="intro"><span data-l="pl">ZenGuard i ZenCleaner w wersji 1.0.0. Pobierasz bezpośrednio z tej strony – bez instalatorów pośredniczących i dodatków.</span><span data-l="en">ZenGuard and ZenCleaner 1.0.0. Downloaded straight from this page – no wrapper installers, no extras.</span></p>
     <div class="dl-grid">
       <div class="dl-card">
         <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.2 4.5v7H3zM11.2 4.35 21 3v8.5h-9.8zM3 12.5h7.2v7L3 18.5zM11.2 12.5H21V21l-9.8-1.35z"/></svg>Windows</h3>
@@ -475,6 +573,17 @@ footer a{color:#fff}
         <a class="btn btn-light" href="download/ZenGuard-1.0.0.apk" download data-dl="android"><span><b data-l="pl">Pobierz ZenGuard-1.0.0.apk</b><b data-l="en">Download ZenGuard-1.0.0.apk</b></span></a>
         <div class="hash"><b>SHA-256</b>7530997d6b0c27aaee8ccf32a62f5e164cd34a3287d675e118eab69678b11477</div>
       </div>
+      <div class="dl-card">
+        <h3><svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><path fill="#0B8A5F" d="M22,4 H78 A18,18 0 0 1 96,22 V78 A18,18 0 0 1 78,96 H22 A18,18 0 0 1 4,78 V22 A18,18 0 0 1 22,4 Z"/><path d="M75.43,46.59 A26,26 0 1 1 54.51,26.39" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path fill="#fff" d="M71,21 L72.6,28.4 80,30 72.6,31.6 71,39 69.4,31.6 62,30 69.4,28.4 Z"/></svg>ZenCleaner</h3>
+        <p class="req"><span data-l="pl">Windows 10 (1607+) i Windows 11 · x64, x86, ARM · 0,7 MB</span><span data-l="en">Windows 10 (1607+) and Windows 11 · x64, x86, ARM · 0.7 MB</span></p>
+        <ol>
+          <li><span data-l="pl">Uruchom <b>ZenCleaner-Setup.exe</b> i potwierdź uprawnienia administratora.</span><span data-l="en">Run <b>ZenCleaner-Setup.exe</b> and allow administrator rights.</span></li>
+          <li><span data-l="pl">Jeśli pojawi się „System Windows ochronił ten komputer”, kliknij „Więcej informacji” → „Uruchom mimo to”.</span><span data-l="en">If you see “Windows protected your PC”, click “More info” → “Run anyway”.</span></li>
+          <li><span data-l="pl">Kliknij „Skanuj komputer” na pulpicie programu.</span><span data-l="en">Click “Scan PC” on the program's dashboard.</span></li>
+        </ol>
+        <a class="btn btn-primary" href="download/ZenCleaner-Setup.exe" download data-dl="cleaner"><span><b data-l="pl">Pobierz ZenCleaner-Setup.exe</b><b data-l="en">Download ZenCleaner-Setup.exe</b></span></a>
+        <div class="hash"><b>SHA-256</b>7a487c1f0616112323c6eeba6c635647abc3ad7d37b5a40980757ededd476604</div>
+      </div>
     </div>
   </div>
 </section>
@@ -488,6 +597,7 @@ footer a{color:#fff}
       <ul class="privacy-list">
         <li><b><span data-l="pl">Skanowanie odbywa się na Twoim urządzeniu</span><span data-l="en">Scanning happens on your device</span></b><span data-l="pl">Żaden plik, nazwa pliku ani adres strony nie jest wysyłany do internetu.</span><span data-l="en">No file, file name or web address is ever uploaded.</span></li>
         <li><b><span data-l="pl">Serwer ZenGuard dostaje tylko pytanie o aktualizację</span><span data-l="en">The ZenGuard server only gets an update request</span></b><span data-l="pl">Bez kont, bez identyfikatorów, bez analityki i reklam.</span><span data-l="en">No accounts, no identifiers, no analytics or ads.</span></li>
+        <li><b><span data-l="pl">ZenCleaner wysyła tylko liczby</span><span data-l="en">ZenCleaner sends only numbers</span></b><span data-l="pl">Raz dziennie „program uruchomiony” i liczbę zwolnionych bajtów – do liczników na tej stronie. Bez plików i ścieżek; można to wyłączyć w ustawieniach.</span><span data-l="en">“Program started” once a day and the number of freed bytes – for the counters on this page. No files or paths; can be turned off in settings.</span></li>
         <li><b><span data-l="pl">Bez kluczy i haseł w programie</span><span data-l="en">No keys or secrets in the program</span></b><span data-l="pl">Baza jest pobierana wyłącznie z własnego serwera ZenGuard.</span><span data-l="en">The database comes only from ZenGuard's own server.</span></li>
       </ul>
     </div>
@@ -518,6 +628,14 @@ footer a{color:#fff}
         <p><span data-l="pl">Przez „Aplikacje i funkcje” w Windows. Deinstalator usuwa wszystko, co dodał ZenGuard – także Tora, tunele VPN i przywraca ustawienia proxy.</span><span data-l="en">Via “Apps &amp; features” in Windows. The uninstaller removes everything ZenGuard added – including Tor and VPN tunnels – and restores proxy settings.</span></p>
       </details>
       <details>
+        <summary><span data-l="pl">Czy ZenCleaner może usunąć coś ważnego?</span><span data-l="en">Can ZenCleaner delete something important?</span></summary>
+        <p><span data-l="pl">Czyszczenie rusza tylko pamięć podręczną i pliki tymczasowe. Rejestr ma kopię zapasową, a resztki programów, duplikaty i duże pliki trafiają do Kosza. Historia przeglądarek i ciasteczka są domyślnie wyłączone.</span><span data-l="en">Cleaning only touches caches and temporary files. The registry is backed up, and program leftovers, duplicates and large files go to the Recycle Bin. Browser history and cookies are off by default.</span></p>
+      </details>
+      <details>
+        <summary><span data-l="pl">Skąd ZenCleaner bierze sterowniki i aktualizacje?</span><span data-l="en">Where does ZenCleaner get drivers and updates?</span></summary>
+        <p><span data-l="pl">Sterowniki – wyłącznie z Windows Update. Programy – z oficjalnego menedżera pakietów Windows (winget), który pobiera je od wydawców.</span><span data-l="en">Drivers – only from Windows Update. Programs – from the official Windows package manager (winget), which downloads them from the publishers.</span></p>
+      </details>
+      <details>
         <summary><span data-l="pl">Potrzebuję pomocy</span><span data-l="en">I need help</span></summary>
         <p><span data-l="pl">Napisz na naszym <a href="https://discord.gg/U5fzuzbgkF">Discordzie</a> – odpowiadamy na pytania, zgłoszenia błędów i propozycje.</span><span data-l="en">Write on our <a href="https://discord.gg/U5fzuzbgkF">Discord</a> – we answer questions, bug reports and ideas.</span></p>
       </details>
@@ -528,7 +646,7 @@ footer a{color:#fff}
 <footer>
   <div class="wrap">
     <a class="brand" href="#"><img src="img/logo.png" alt="">ZenGuard</a>
-    <span>ZenGuard 1.0.0 · made by <a href="https://github.com/OskarTrzaskawka">Oskar Trzaskawka</a></span>
+    <span>ZenGuard 1.0.0 · ZenCleaner 1.0.0 · made by <a href="https://github.com/OskarTrzaskawka">Oskar Trzaskawka</a></span>
     <span><a href="https://discord.gg/U5fzuzbgkF"><span data-l="pl">Pomoc na Discordzie</span><span data-l="en">Support on Discord</span></a></span>
   </div>
 </footer>
@@ -544,6 +662,7 @@ footer a{color:#fff}
     document.title = l === 'pl' ? 'ZenGuard – antywirus, VPN i Tor w jednym' : 'ZenGuard – antivirus, VPN and Tor in one';
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
     document.querySelectorAll('img[data-shot]').forEach(function (img) { img.src = 'img/' + l + '-' + img.dataset.shot + '.png'; });
+    document.querySelectorAll('img[data-zshot]').forEach(function (img) { img.src = 'img/zc-' + l + '-' + img.dataset.zshot + '.png'; });
     store('zg-lang', l);
   }
   var q = new URLSearchParams(location.search).get('lang');
@@ -557,12 +676,24 @@ footer a{color:#fff}
     current = i;
     img.dataset.shot = String(i);
     img.src = 'img/' + root.getAttribute('data-lang') + '-' + i + '.png';
-    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.tab === i)); });
+    document.querySelectorAll('.tabs button[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(+b.dataset.tab === i)); });
     document.querySelectorAll('.pane').forEach(function (p) { p.hidden = +p.dataset.pane !== i; });
   }
-  document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.tab); }); });
+  document.querySelectorAll('.tabs button[data-tab]').forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.tab); }); });
+
+  // galeria ZenCleaner
+  var zimg = document.getElementById('zgal-img');
+  document.querySelectorAll('.ztabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = +b.dataset.ztab;
+      zimg.dataset.zshot = String(i);
+      zimg.src = 'img/zc-' + root.getAttribute('data-lang') + '-' + i + '.png';
+      document.querySelectorAll('.ztabs button').forEach(function (x) { x.setAttribute('aria-selected', String(+x.dataset.ztab === i)); });
+      document.querySelectorAll('.zpane').forEach(function (p) { p.hidden = +p.dataset.zpane !== i; });
+    });
+  });
   // wczytaj z wyprzedzeniem, żeby przełączanie było natychmiastowe
-  ['pl', 'en'].forEach(function (l) { for (var i = 0; i < 5; i++) { var p = new Image(); p.src = 'img/' + l + '-' + i + '.png'; } });
+  ['pl', 'en'].forEach(function (l) { for (var i = 0; i < 5; i++) { var p = new Image(); p.src = 'img/' + l + '-' + i + '.png'; var z = new Image(); z.src = 'img/zc-' + l + '-' + i + '.png'; } });
 
   // pojawianie się przy przewijaniu
   if ('IntersectionObserver' in window) {
@@ -624,7 +755,13 @@ footer a{color:#fff}
   var API = 'https://update.themurphybot.com';
   var lastStats = null;
   function fmt(n) { return Math.round(n).toLocaleString(root.getAttribute('data-lang') === 'pl' ? 'pl-PL' : 'en-US'); }
+  function fmtBytes(b) {
+    var u = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'], i = 0;
+    while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; }
+    return (i >= 3 ? b.toLocaleString(root.getAttribute('data-lang') === 'pl' ? 'pl-PL' : 'en-US', { maximumFractionDigits: 1 }) : Math.round(b)) + ' ' + u[i];
+  }
   function countUp(el, to) {
+    if (el.dataset.bytes) { el.textContent = fmtBytes(to); return; }
     var from = parseInt((el.dataset.v || '0'), 10) || 0;
     el.dataset.v = String(to);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { el.textContent = fmt(to); return; }
@@ -643,6 +780,10 @@ footer a{color:#fff}
       devices: s.devices.last30Days, downloads: s.downloads.total, threats: s.threatsBlocked.total,
       signatures: s.database.pc, websites: s.database.websites, android: s.database.android
     };
+    if (s.cleaner) {
+      map.c_downloads = s.cleaner.downloads; map.c_users = s.cleaner.last30Days;
+      map.c_freed = s.cleaner.freedBytes; map.c_cleanups = s.cleaner.cleanups;
+    }
     document.querySelectorAll('[data-stat]').forEach(function (el) {
       var k = el.dataset.stat;
       if (k === 'updated') {
